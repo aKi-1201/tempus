@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.AccelerateDecelerateInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,8 +24,7 @@ public class DiscoverSongAdapter extends RecyclerView.Adapter<DiscoverSongAdapte
 
     private List<Child> songs;
 
-    private int widthPx = 800;
-    private int heightPx = 400;
+    private int sizePx = 400;
 
     public DiscoverSongAdapter(ClickCallback click) {
         this.click = click;
@@ -38,9 +36,11 @@ public class DiscoverSongAdapter extends RecyclerView.Adapter<DiscoverSongAdapte
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         ItemHomeDiscoverSongBinding view = ItemHomeDiscoverSongBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
 
-        TileSizeManager.getInstance().calculateDiscoverSize(parent.getContext());
-        widthPx  = TileSizeManager.getInstance().getDiscoverWidthPx(parent.getContext());;
-        heightPx = TileSizeManager.getInstance().getDiscoverHeightPx(parent.getContext());;
+        TileSizeManager.getInstance().calculateTileSize(parent.getContext());
+        int baseSize = TileSizeManager.getInstance().getTileSizePx(parent.getContext());
+        float density = parent.getContext().getResources().getDisplayMetrics().density;
+        int reducePx = Math.round(50f * density);
+        sizePx = Math.max(1, baseSize - reducePx);
 
         return new ViewHolder(view);
     }
@@ -48,8 +48,8 @@ public class DiscoverSongAdapter extends RecyclerView.Adapter<DiscoverSongAdapte
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
         ViewGroup.LayoutParams lp = holder.item.discoverSongCoverImageView.getLayoutParams();
-        lp.width = widthPx;
-        lp.height = heightPx;
+        lp.width = sizePx;
+        lp.height = sizePx;
         holder.item.discoverSongCoverImageView.setLayoutParams(lp);
 
         Child song = songs.get(position);
@@ -63,11 +63,6 @@ public class DiscoverSongAdapter extends RecyclerView.Adapter<DiscoverSongAdapte
                 .into(holder.item.discoverSongCoverImageView);
     }
 
-    @Override
-    public void onViewAttachedToWindow(@NonNull ViewHolder holder) {
-        super.onViewAttachedToWindow(holder);
-        startAnimation(holder);
-    }
 
     @Override
     public int getItemCount() {
@@ -111,13 +106,4 @@ public class DiscoverSongAdapter extends RecyclerView.Adapter<DiscoverSongAdapte
         }
     }
 
-    private void startAnimation(ViewHolder holder) {
-        holder.item.discoverSongCoverImageView.animate()
-                .setDuration(20000)
-                .setStartDelay(10)
-                .setInterpolator(new AccelerateDecelerateInterpolator())
-                .scaleX(1.4f)
-                .scaleY(1.4f)
-                .start();
-    }
 }

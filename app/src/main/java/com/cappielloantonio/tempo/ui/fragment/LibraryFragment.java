@@ -84,6 +84,7 @@ public class LibraryFragment extends Fragment implements ClickCallback {
         super.onViewCreated(view, savedInstanceState);
 
         initAppBar();
+        initFilterChips();
         initMusicFolderView();
         initAlbumView();
         initArtistView();
@@ -164,7 +165,30 @@ public class LibraryFragment extends Fragment implements ClickCallback {
         activity.setSupportActionBar(materialToolbar);
         navigationController.setHamburgerMenuForLandscape(activity, materialToolbar);
 
-        Objects.requireNonNull(materialToolbar.getOverflowIcon()).setTint(requireContext().getResources().getColor(R.color.titleTextColor, null));
+        if (materialToolbar.getOverflowIcon() != null) {
+            materialToolbar.getOverflowIcon().setTint(requireContext().getResources().getColor(R.color.titleTextColor, null));
+        }
+    }
+
+    private void initFilterChips() {
+        bind.chipLibraryAll.setOnClickListener(v -> scrollToTop());
+        bind.chipLibraryFolders.setOnClickListener(v -> scrollToSection(bind.libraryMusicFolderSector));
+        bind.chipLibraryAlbums.setOnClickListener(v -> scrollToSection(bind.libraryAlbumSector));
+        bind.chipLibraryArtists.setOnClickListener(v -> scrollToSection(bind.libraryArtistSector));
+        bind.chipLibraryGenres.setOnClickListener(v -> scrollToSection(bind.libraryGenresSector));
+        bind.chipLibraryPlaylists.setOnClickListener(v -> scrollToSection(bind.libraryPlaylistSector));
+    }
+
+    private void scrollToTop() {
+        if (bind == null) return;
+        bind.fragmentLibraryNestedScrollView.post(() ->
+                bind.fragmentLibraryNestedScrollView.smoothScrollTo(0, 0));
+    }
+
+    private void scrollToSection(View section) {
+        if (bind == null || section == null || section.getVisibility() != View.VISIBLE) return;
+        bind.fragmentLibraryNestedScrollView.post(() ->
+                bind.fragmentLibraryNestedScrollView.smoothScrollTo(0, section.getTop()));
     }
 
     private void initMusicFolderView() {

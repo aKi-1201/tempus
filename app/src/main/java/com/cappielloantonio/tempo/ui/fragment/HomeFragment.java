@@ -73,7 +73,9 @@ public class HomeFragment extends Fragment {
         activity.setSupportActionBar(materialToolbar);
         navigationController.setHamburgerMenuForLandscape(activity, materialToolbar);
 
-        Objects.requireNonNull(materialToolbar.getOverflowIcon()).setTint(requireContext().getResources().getColor(R.color.titleTextColor, null));
+        if (materialToolbar.getOverflowIcon() != null) {
+            materialToolbar.getOverflowIcon().setTint(requireContext().getResources().getColor(R.color.titleTextColor, null));
+        }
 
         tabLayout = new TabLayout(requireContext());
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);

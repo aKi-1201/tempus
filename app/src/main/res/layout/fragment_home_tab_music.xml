@@ -304,9 +304,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:paddingStart="8dp"
+                android:paddingStart="16dp"
                 android:paddingTop="16dp"
-                android:paddingEnd="8dp"
+                android:paddingEnd="16dp"
                 android:paddingBottom="8dp">
 
                 <TextView
@@ -315,7 +315,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:paddingStart="8dp"
+                    android:paddingStart="0dp"
                     android:paddingEnd="8dp"
                     android:text="@string/home_title_discovery" />
 
@@ -336,7 +336,8 @@
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
                 android:paddingTop="8dp"
-                android:paddingBottom="8dp" />
+                android:paddingBottom="8dp"
+                android:paddingStart="16dp" />
         </LinearLayout>
 
         <!--  Similar tracks -->

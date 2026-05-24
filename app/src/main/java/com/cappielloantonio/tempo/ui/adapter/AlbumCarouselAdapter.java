@@ -35,7 +35,10 @@ public class AlbumCarouselAdapter extends RecyclerView.Adapter<AlbumCarouselAdap
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         ItemAlbumCarouselBinding view = ItemAlbumCarouselBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         TileSizeManager.getInstance().calculateTileSize(parent.getContext());
-        sizePx = TileSizeManager.getInstance().getTileSizePx(parent.getContext());
+        int baseSize = TileSizeManager.getInstance().getTileSizePx(parent.getContext());
+        float density = parent.getContext().getResources().getDisplayMetrics().density;
+        int reducePx = Math.round(50f * density);
+        sizePx = Math.max(1, baseSize - reducePx);
         return new ViewHolder(view);
     }
 

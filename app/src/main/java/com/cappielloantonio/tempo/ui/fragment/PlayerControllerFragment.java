@@ -749,14 +749,14 @@ public class PlayerControllerFragment extends Fragment {
             sleepTimerLabel.setText(label);
             sleepTimerLabel.setVisibility(View.VISIBLE);
             int accentColor = com.google.android.material.color.MaterialColors.getColor(
-                    sleepTimerButton, com.google.android.material.R.attr.colorPrimary);
+                    sleepTimerButton, com.cappielloantonio.tempo.R.attr.colorPrimary);
             ImageViewCompat.setImageTintList(sleepTimerButton,
                     ColorStateList.valueOf(accentColor));
         } else {
             sleepTimerLabel.setVisibility(View.GONE);
             sleepTimerLabel.setText("");
             int defaultColor = com.google.android.material.color.MaterialColors.getColor(
-                    sleepTimerButton, com.google.android.material.R.attr.colorOnSurface);
+                    sleepTimerButton, com.cappielloantonio.tempo.R.attr.colorOnSurface);
             ImageViewCompat.setImageTintList(sleepTimerButton,
                     ColorStateList.valueOf(defaultColor));
         }

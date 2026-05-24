@@ -35,7 +35,7 @@
             app:layout_constraintTop_toTopOf="@id/player_media_quality_sector_center"
             app:layout_constraintBottom_toBottomOf="@id/player_media_quality_sector_center"
             app:srcCompat="@drawable/ic_info_stream"
-            app:tint="?attr/colorOnPrimaryContainer" />
+            app:tint="@color/titleTextColor" />
 
         <Button
             android:id="@+id/player_playback_speed_button"
@@ -44,12 +44,12 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:textSize="@dimen/_12sdp"
+            android:textColor="@color/titleTextColor"
             android:insetLeft="0dp"
             android:insetTop="0dp"
             android:insetRight="0dp"
             android:insetBottom="0dp"
             app:cornerRadius="30dp"
-            app:tint="?attr/colorOnPrimaryContainer"
             tools:layout_editor_absoluteX="36dp"
             tools:layout_editor_absoluteY="2dp" />
 
@@ -288,7 +288,7 @@
         app:layout_constraintStart_toEndOf="@+id/vertical_guideline"
         app:layout_constraintTop_toTopOf="@+id/placeholder_view_middle_left"
         app:srcCompat="@drawable/ic_shuffle"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@+id/exo_rew"
@@ -301,7 +301,7 @@
         app:layout_constraintEnd_toStartOf="@+id/player_play_pause_placeholder_view"
         app:layout_constraintStart_toEndOf="@id/placeholder_view_left"
         app:layout_constraintTop_toTopOf="@+id/player_play_pause_placeholder_view"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@+id/exo_prev"
@@ -314,7 +314,7 @@
         app:layout_constraintStart_toEndOf="@id/placeholder_view_left"
         app:layout_constraintTop_toTopOf="@+id/player_play_pause_placeholder_view"
         app:srcCompat="@drawable/ic_skip_previous"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@id/exo_play_pause"
@@ -325,7 +325,7 @@
         app:layout_constraintEnd_toEndOf="@+id/player_play_pause_placeholder_view"
         app:layout_constraintStart_toStartOf="@+id/player_play_pause_placeholder_view"
         app:layout_constraintBottom_toBottomOf="@+id/player_play_pause_placeholder_view"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@+id/exo_next"
@@ -338,7 +338,7 @@
         app:layout_constraintStart_toEndOf="@+id/player_play_pause_placeholder_view"
         app:layout_constraintTop_toTopOf="@+id/player_play_pause_placeholder_view"
         app:srcCompat="@drawable/ic_skip_next"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@+id/exo_ffwd"
@@ -351,7 +351,7 @@
         app:layout_constraintStart_toEndOf="@+id/player_play_pause_placeholder_view"
         app:layout_constraintTop_toTopOf="@+id/player_play_pause_placeholder_view"
         app:srcCompat="@drawable/ic_forward"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ImageButton
         android:id="@+id/exo_repeat_toggle"
@@ -365,7 +365,7 @@
         app:layout_constraintStart_toEndOf="@+id/placeholder_view_middle_right"
         app:layout_constraintTop_toTopOf="@+id/placeholder_view_middle_right"
         app:srcCompat="@drawable/ic_repeat"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <ToggleButton
         android:id="@+id/player_skip_silence_toggle_button"
@@ -380,12 +380,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/placeholder_view_middle_right"
         app:layout_constraintTop_toTopOf="@+id/placeholder_view_middle_right"
-        app:tint="?attr/colorOnPrimaryContainer" />
+        app:tint="@color/titleTextColor" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/player_quick_action_view"
         android:layout_width="0dp"
         android:layout_height="@dimen/_45sdp"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@+id/vertical_guideline"
         app:layout_constraintEnd_toEndOf="parent"
@@ -404,7 +405,8 @@
             app:layout_constraintEnd_toStartOf="@+id/player_sleep_timer_container"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:srcCompat="@drawable/ic_eq" />
+            app:srcCompat="@drawable/ic_eq"
+            app:tint="@color/titleTextColor" />
 
         <!-- Sleep timer: button + countdown label wrapped so they centre as a unit -->
         <LinearLayout
@@ -424,7 +426,8 @@
                 android:layout_height="wrap_content"
                 android:padding="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                app:srcCompat="@drawable/ic_timer" />
+                app:srcCompat="@drawable/ic_timer"
+                app:tint="@color/titleTextColor" />
 
             <TextView
                 android:id="@+id/player_sleep_timer_label"
@@ -447,7 +450,8 @@
             app:layout_constraintEnd_toStartOf="@+id/player_open_queue_button"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:srcCompat="@drawable/ic_lyrics" />
+            app:srcCompat="@drawable/ic_lyrics"
+            app:tint="@color/titleTextColor" />
 
 
         <!-- Queue: last element of the horizontal spread chain -->
@@ -461,7 +465,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:srcCompat="@drawable/ic_queue" />
+            app:srcCompat="@drawable/ic_queue"
+            app:tint="@color/titleTextColor" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

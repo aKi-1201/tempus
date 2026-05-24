@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/md_theme_dark_background">
 
     <fragment
         android:id="@+id/toolbar_fragment"
@@ -29,6 +30,70 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="@dimen/global_padding_bottom">
+
+            <HorizontalScrollView
+                android:id="@+id/library_filter_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/library_filter_chip_group"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipSpacingHorizontal="8dp"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_all"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/menu_filter_all" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_folders"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_title_music_folder" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_albums"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_title_album" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_artists"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_title_artist" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_genres"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_title_genre" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_library_playlists"
+                        style="@style/SpotifyFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_title_playlist" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
 
             <!--  Music Folder  -->
             <LinearLayout

@@ -209,6 +209,9 @@ public class SettingsContainerFragment extends PreferenceFragmentCompat {
         ListPreference darkThemeStylePreference = findPreference("dark_theme_style");
 
         if (themePreference != null) {
+            // Hide theme selection and force dark theme only
+            themePreference.setVisible(false);
+            Preferences.setTheme(ThemeHelper.DARK_MODE);
             if (darkThemeStylePreference != null) {
                 updateDarkThemeStyleVisibility(themePreference.getValue(), darkThemeStylePreference);
             }

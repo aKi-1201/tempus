@@ -7,5 +7,8 @@
         android:id="@+id/track_cover_image_view"
         android:layout_width="156dp"
         android:layout_height="156dp"
-        android:layout_gravity="center" />
+        android:layout_gravity="center"
+        android:background="@drawable/spotify_cover_round_rect"
+        android:clipToOutline="true"
+        android:scaleType="centerCrop" />
 </com.cappielloantonio.tempo.helper.recyclerview.SquareLayout>
