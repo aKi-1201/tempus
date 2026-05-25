@@ -11,9 +11,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/selectableItemBackground"
-        android:paddingStart="16dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingTop="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
         android:text="@string/home_subtitle_new_internet_radio_station"
         android:textAllCaps="true"
         android:textColor="?attr/colorPrimary"
@@ -27,8 +27,8 @@
         style="@style/TitleLarge"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
         android:text="@string/home_title_internet_radio_station"
         app:layout_constraintTop_toBottomOf="@id/internet_radio_station_pre_text_view"
         app:layout_constraintStart_toStartOf="parent"
@@ -53,10 +53,10 @@
                 android:id="@+id/internet_radio_station_recycler_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/_8sdp"
                 android:clipToPadding="false"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp" />
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -78,8 +78,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:maxWidth="240dp"
-            android:maxHeight="240dp"
+            android:maxWidth="@dimen/_240sdp"
+            android:maxHeight="@dimen/_240sdp"
             android:scaleType="centerInside"
             android:src="@drawable/ui_empty_radio_station" />
 
@@ -88,7 +88,7 @@
             style="@style/LabelMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingTop="12dp"
+            android:paddingTop="@dimen/_12sdp"
             android:text="@string/radio_station_info_empty_title" />
 
         <TextView
@@ -96,15 +96,15 @@
             style="@style/LabelSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp"
+            android:paddingStart="@dimen/_56sdp"
+            android:paddingEnd="@dimen/_56sdp"
             android:text="@string/radio_station_info_empty_subtitle" />
 
         <View
             style="@style/Divider"
-            android:layout_width="64dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_width="@dimen/_64sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginBottom="@dimen/_12sdp" />
 
         <TextView
             android:id="@+id/hide_section_button"

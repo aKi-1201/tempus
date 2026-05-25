@@ -5,7 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="?attr/colorBackground">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
@@ -18,16 +18,33 @@
 
             <FrameLayout
                 android:id="@+id/bottom_navigation_frame"
-                android:layout_width="55dp"
+                android:layout_width="@dimen/_56sdp"
                 android:layout_height="match_parent">
 
-                <com.google.android.material.bottomnavigation.BottomNavigationView
-                    android:id="@+id/bottom_navigation"
-                    android:layout_width="wrap_content"
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:rotation="90"
-                    app:menu="@menu/bottom_nav_menu" />
+                    android:layout_margin="@dimen/_8sdp"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                    app:cardElevation="@dimen/_2sdp"
+                    app:shapeAppearance="@style/ShapeAppearance.App.LargeRounded">
+
+                    <com.google.android.material.bottomnavigation.BottomNavigationView
+                        android:id="@+id/bottom_navigation"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@android:color/transparent"
+                        android:rotation="90"
+                        app:itemActiveIndicatorColor="?attr/colorSurface"
+                        app:itemHorizontalTranslationEnabled="false"
+                        app:itemIconSize="@dimen/_24sdp"
+                        app:itemIconTint="@color/bottom_nav_item_color"
+                        app:itemRippleColor="?attr/colorSurface"
+                        app:itemTextColor="@color/bottom_nav_item_color"
+                        app:labelVisibilityMode="labeled"
+                        app:menu="@menu/bottom_nav_menu" />
+                </com.google.android.material.card.MaterialCardView>
             </FrameLayout>
 
             <androidx.fragment.app.FragmentContainerView
@@ -55,9 +72,9 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:layout_gravity="top"
-            android:padding="2dp"
+            android:padding="@dimen/_2sdp"
             android:text="@string/activity_info_offline_mode"
-            android:textSize="11sp"
+            android:textSize="@dimen/_11ssp"
             android:visibility="gone" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

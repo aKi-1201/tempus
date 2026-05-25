@@ -37,8 +37,8 @@
 
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:statusBarColor">@color/md_theme_dark_background</item>
-        <item name="android:navigationBarColor">@color/md_theme_dark_background</item>
+        <item name="android:statusBarColor">?attr/colorBackground</item>
+        <item name="android:navigationBarColor">?attr/colorBackground</item>
         <item name="android:scrollbars">none</item>
 
         <item name="floatingActionButtonStyle">@style/FloatingActionButtonStyle</item>
@@ -46,7 +46,7 @@
 
     <style name="Divider">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">0.5dp</item>
+        <item name="android:layout_height">@dimen/_1sdp</item>
         <item name="android:background">@color/dividerColor</item>
     </style>
 
@@ -80,19 +80,24 @@
     </style>
 
     <style name="RoundedRectShapeAppearance" parent="ShapeAppearance.MaterialComponents.SmallComponent">
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">@dimen/_12sdp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.LargeRounded" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/_20sdp</item>
     </style>
 
     <style name="SpotifyFilterChip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_filter_bg</item>
         <item name="chipStrokeColor">@color/spotify_surface_highest</item>
-        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeWidth">@dimen/_1sdp</item>
         <item name="android:textColor">@color/chip_filter_text</item>
-        <item name="chipCornerRadius">16dp</item>
+        <item name="chipCornerRadius">@dimen/_16sdp</item>
         <item name="checkedIconVisible">false</item>
         <item name="chipIconVisible">false</item>
         <item name="rippleColor">@color/spotify_surface_highest</item>
-        <item name="android:minHeight">32dp</item>
+        <item name="android:minHeight">@dimen/_32sdp</item>
     </style>
 
 </resources>

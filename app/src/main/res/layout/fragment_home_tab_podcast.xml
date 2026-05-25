@@ -26,9 +26,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
-                android:paddingStart="16dp"
-                android:paddingTop="16dp"
-                android:paddingEnd="16dp"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingTop="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
                 android:text="@string/home_subtitle_new_podcast_channel"
                 android:textAllCaps="true"
                 android:textColor="?attr/colorPrimary"
@@ -39,7 +39,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingBottom="8dp"
+                android:paddingBottom="@dimen/_8sdp"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -54,8 +54,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
+                        android:paddingStart="@dimen/_16sdp"
+                        android:paddingEnd="@dimen/_16sdp"
                         android:text="@string/home_title_podcast_channels" />
 
                     <TextView
@@ -63,9 +63,9 @@
                         style="@style/TitleMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingStart="8dp"
-                        android:paddingTop="12dp"
-                        android:paddingEnd="16dp"
+                        android:paddingStart="@dimen/_8sdp"
+                        android:paddingTop="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_16sdp"
                         android:text="@string/home_title_podcast_channels_see_all_button" />
                 </LinearLayout>
 
@@ -73,18 +73,18 @@
                     android:id="@+id/podcast_channels_recycler_view"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp" />
+                    android:paddingTop="@dimen/_8sdp"
+                    android:paddingBottom="@dimen/_8sdp" />
             </LinearLayout>
 
             <View
                 android:id="@+id/upper_button_divider"
                 style="@style/Divider"
-                android:layout_marginHorizontal="16dp" />
+                android:layout_marginHorizontal="@dimen/_16sdp" />
 
             <LinearLayout
                 android:id="@+id/home_newest_podcasts_sector"
@@ -98,21 +98,21 @@
                     style="@style/TitleLarge"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:paddingStart="16dp"
-                    android:paddingTop="16dp"
-                    android:paddingEnd="16dp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="@dimen/_16sdp"
                     android:text="@string/home_title_newest_podcasts" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/newest_podcasts_recycler_view"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
                     android:clipToPadding="false"
                     android:nestedScrollingEnabled="false"
-                    android:paddingTop="8dp" />
+                    android:paddingTop="@dimen/_8sdp" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -135,8 +135,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:maxWidth="240dp"
-            android:maxHeight="240dp"
+            android:maxWidth="@dimen/_240sdp"
+            android:maxHeight="@dimen/_240sdp"
             android:scaleType="centerInside"
             android:src="@drawable/ui_empty_podcast" />
 
@@ -145,7 +145,7 @@
             style="@style/LabelMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingTop="12dp"
+            android:paddingTop="@dimen/_12sdp"
             android:text="@string/podcast_info_empty_title" />
 
         <TextView
@@ -153,15 +153,15 @@
             style="@style/LabelSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp"
+            android:paddingStart="@dimen/_56sdp"
+            android:paddingEnd="@dimen/_56sdp"
             android:text="@string/podcast_info_empty_subtitle" />
 
         <View
             style="@style/Divider"
-            android:layout_width="64dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_width="@dimen/_64sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginBottom="@dimen/_12sdp" />
 
         <TextView
             android:id="@+id/hide_section_button"
