@@ -10,6 +10,10 @@
     <dimen name="radius">@dimen/_2sdp</dimen>
     <dimen name="dots_height">@dimen/_2sdp</dimen>
     <dimen name="downloaded_item_padding">@dimen/_12sdp</dimen>
+    <dimen name="artist_top_songs_height">@dimen/_147sdp</dimen>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
 
     <dimen name="_0sdp">0dp</dimen>
     <dimen name="_0ssp">0sp</dimen>

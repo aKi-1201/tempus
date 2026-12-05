@@ -1,6 +1,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_general">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_general">
         <Preference
             android:key="logout"
             android:title="@string/settings_logout_title"/>
@@ -8,6 +8,13 @@
         <Preference
             android:key="scan_library"
             android:title="@string/settings_scan_title" />
+
+        <ListPreference
+            android:layout_height="wrap_content"
+            app:defaultValue="default"
+            app:dialogTitle="@string/settings_music_library"
+            app:key="active_music_folder_id"
+            app:title="@string/settings_music_library" />
 
         <EditTextPreference
             android:key="network_ping_timeout_base"
@@ -17,9 +24,23 @@
             android:inputType="number"
             android:singleLine="true"
             android:defaultValue="2" />
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_ui">
+        <Preference
+            android:key="permissions"
+            android:title="@string/settings_permissions"/>
+
+        <Preference
+            android:key="settings_export"
+            android:title="@string/settings_export_title"
+            android:summary="@string/settings_export_summary"/>
+
+        <Preference
+            android:key="settings_import"
+            android:title="@string/settings_import_title"
+            android:summary="@string/settings_import_summary"/>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
+
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_ui">
         <ListPreference
             android:layout_height="match_parent"
             app:defaultValue="default"
@@ -27,25 +48,9 @@
             app:key="language"
             app:title="@string/settings_language" />
 
-        <ListPreference
-            android:layout_height="wrap_content"
-            app:defaultValue="default"
-            app:dialogTitle="@string/settings_theme"
-            app:entries="@array/theme_list_titles"
-            app:entryValues="@array/theme_list_values"
-            app:key="theme"
-            app:title="@string/settings_theme"
-            app:useSimpleSummaryProvider="true" />
-
-        <ListPreference
-            android:layout_height="wrap_content"
-            app:defaultValue="standard"
-            app:dialogTitle="@string/settings_dark_theme_style"
-            app:entries="@array/dark_theme_style_titles"
-            app:entryValues="@array/dark_theme_style_values"
-            app:title="@string/settings_dark_theme_style"
-            app:key="dark_theme_style"
-            app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:key="theme"
+            android:title="@string/settings_theme"/>
 
         <SwitchPreference
             android:title="@string/settings_always_on_display"
@@ -107,6 +112,12 @@
             android:key="track_number_visible" />
 
         <SwitchPreference
+            android:title="@string/settings_album_year"
+            android:defaultValue="false"
+            android:summary="@string/settings_album_year_summary"
+            android:key="album_year_visible" />
+
+        <SwitchPreference
             android:title="@string/settings_item_rating"
             android:defaultValue="false"
             android:summary="@string/settings_item_rating_summary"
@@ -153,20 +164,37 @@
             android:defaultValue="false"
             android:summary="@string/search_sort_summary"
             android:key="sort_search_chronologically" />
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_sound">
-        <Preference
-            android:layout_height="match_parent"
-            android:key="system_equalizer"
-            android:summary="@string/settings_system_equalizer_summary"
-            android:title="@string/settings_system_equalizer_title" />
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_sound">
 
-        <Preference
-            android:layout_height="match_parent"
-            android:key="app_equalizer"
-            android:summary="@string/settings_app_equalizer_summary"
-            android:title="@string/settings_app_equalizer" />
+        <PreferenceCategory app:title="@string/settings_title_equalizer">
+            <ListPreference
+                android:key="selected_equalizer"
+                android:title="@string/settings_equalizer_select"
+                android:summary="None"
+                android:dialogTitle="@string/settings_equalizer_dialog_title"
+                android:entries="@array/selected_equalizer_entries"
+                android:entryValues="@array/selected_equalizer_values"
+                android:defaultValue="0" />
+            <Preference
+                android:layout_height="match_parent"
+                android:key="system_equalizer"
+                android:summary="@string/settings_system_equalizer_summary"
+                android:title="@string/settings_system_equalizer_title" />
+
+            <Preference
+                android:layout_height="match_parent"
+                android:key="builtin_equalizer"
+                android:summary="@string/settings_app_equalizer_summary"
+                android:title="@string/settings_app_equalizer" />
+
+            <Preference
+                android:layout_height="match_parent"
+                android:key="parametric_eq_import"
+                android:summary="@string/settings_parametric_eq_import_summary"
+                android:title="@string/settings_parametric_eq_import" />
+        </PreferenceCategory>
 
         <PreferenceCategory app:title="@string/settings_title_replay_gain">
             <Preference
@@ -207,20 +235,48 @@
 
 
         </PreferenceCategory>
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_players">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_players">
         <SwitchPreference
             android:title="@string/settings_continuous_play_title"
             android:defaultValue="true"
             android:summary="@string/settings_continuous_play_summary"
             android:key="continuous_play" />
 
+        <SeekBarPreference
+            android:defaultValue="30"
+            android:key="number_tracks_keep_in_queue"
+            android:title="@string/settings_number_tracks_keep_in_queue"
+            android:summary="@string/settings_number_tracks_keep_in_queue_summary"
+            android:max="100"
+            app:min="20"
+            app:showSeekBarValue="true"
+            app:adjustable="true" />
+
         <SwitchPreference
-            android:title="@string/settings_show_mini_shuffle_button"
+            android:title="@string/settings_fallback_to_random_tracks_title"
             android:defaultValue="false"
-            android:summary="@string/settings_show_mini_shuffle_button_summary"
-            android:key="mini_shuffle_button_visibility" />
+            android:summary="@string/settings_fallback_to_random_tracks_summary"
+            android:key="fallback_to_random_tracks" />
+
+        <ListPreference
+            app:defaultValue="[heartID]"
+            app:dialogTitle="@string/settings_custom_command_first_button"
+            app:entries="@array/custom_commands_titles"
+            app:entryValues="@array/custom_commands_values"
+            app:key="custom_command_first_button"
+            app:title="@string/settings_custom_command_first_button"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue="[repeatID]"
+            app:dialogTitle="@string/settings_custom_command_second_button"
+            app:entries="@array/custom_commands_titles"
+            app:entryValues="@array/custom_commands_values"
+            app:key="custom_command_second_button"
+            app:title="@string/settings_custom_command_second_button"
+            app:useSimpleSummaryProvider="true" />
 
         <SeekBarPreference
             android:key="min_star_rating"
@@ -232,9 +288,32 @@
             app:summary="@string/settings_summary_skip_min_star_rating"
             app:title="@string/settings_title_skip_min_star_rating" />
 
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_playlist">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory
+        android:key="network_playback"
+        app:title="@string/settings_network_playback_title">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="upnp_enabled"
+            android:summary="@string/settings_upnp_summary"
+            android:title="@string/settings_upnp_title" />
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="lan_remote_enabled"
+            android:summary="@string/settings_lan_remote_summary"
+            android:title="@string/lan_title" />
+
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
+
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory
+        android:key="lan_playback"
+        android:title="@string/lan_title"
+        android:icon="@drawable/ic_navigate_next" />
+
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_playlist">
         <SwitchPreference
             android:title="@string/settings_allow_playlist_duplicates"
             android:defaultValue="false"
@@ -248,9 +327,9 @@
             app:key="home_sort_playlists"
             app:title="@string/settings_playlist_sort"
             app:useSimpleSummaryProvider="true" />
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_data">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_data">
         <ListPreference
             app:defaultValue="256"
             app:dialogTitle="@string/settings_streaming_cache_size"
@@ -284,6 +363,12 @@
             android:key="wifi_only" />
 
         <SwitchPreference
+            android:title="@string/settings_download_wifi_only_title"
+            android:defaultValue="false"
+            android:summary="@string/settings_download_wifi_only_summary"
+            android:key="download_wifi_only" />
+
+        <SwitchPreference
             android:title="@string/settings_data_saving_mode_title"
             android:defaultValue="false"
             android:summary="@string/settings_data_saving_mode_summary"
@@ -308,14 +393,28 @@
             android:key="sync_starred_artists_for_offline_use" />
 
         <ListPreference
-            app:defaultValue="1"
-            app:dialogTitle="@string/settings_buffering_strategy"
-            app:entries="@array/buffering_strategy_titles"
-            app:entryValues="@array/buffering_strategy_values"
-            app:key="buffering_strategy"
-            app:title="@string/settings_buffering_strategy"
-            app:summary="@string/settings_buffering_strategy_summary"
-            app:useSimpleSummaryProvider="false" />
+            app:defaultValue="60"
+            app:dialogTitle="@string/settings_song_preload_buffer"
+            app:entries="@array/song_preload_buffer_titles"
+            app:entryValues="@array/song_preload_buffer_values"
+            app:key="song_preload_buffer"
+            app:title="@string/settings_song_preload_buffer"
+            app:summary="@string/settings_song_preload_buffer_summary" />
+
+        <ListPreference
+            app:defaultValue="0"
+            app:dialogTitle="@string/settings_precache_tracks"
+            app:entries="@array/precache_tracks_titles"
+            app:entryValues="@array/precache_tracks_values"
+            app:key="precache_tracks_count"
+            app:title="@string/settings_precache_tracks"
+            app:summary="@string/settings_precache_tracks_summary" />
+
+        <SwitchPreference
+            android:title="@string/settings_precache_wifi_only"
+            android:defaultValue="true"
+            android:summary="@string/settings_precache_wifi_only_summary"
+            android:key="precache_wifi_only" />
 
         <Preference
             android:key="streaming_cache_storage"
@@ -337,9 +436,9 @@
             android:key="delete_download_storage"
             app:title="@string/settings_delete_download_storage_title"
             app:summary="@string/settings_delete_download_storage_summary"/>
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_transcoding">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_transcoding">
         <Preference
             app:selectable="false"
             app:summary="@string/settings_summary_transcoding" />
@@ -421,9 +520,9 @@
                 app:title="@string/settings_max_bitrate_download"
                 app:useSimpleSummaryProvider="true" />
         </PreferenceCategory>
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_title_misc">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_title_misc">
         <PreferenceCategory app:title="@string/settings_title_scrobble">
             <Preference
                 app:selectable="false"
@@ -460,19 +559,10 @@
                 android:defaultValue="false"
                 android:summary="@string/settings_queue_syncing_summary"
                 android:key="queue_syncing" />
-
-            <ListPreference
-                app:defaultValue="5"
-                app:dialogTitle="@string/settings_queue_syncing_countdown"
-                app:entries="@array/queue_syncing_countdown_titles"
-                app:entryValues="@array/queue_syncing_countdown_values"
-                app:key="queue_syncing_countdown"
-                app:title="@string/settings_queue_syncing_countdown"
-                app:useSimpleSummaryProvider="true" />
         </PreferenceCategory>
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory
         android:key="settings_androidauto_category_key"
         app:title="@string/settings_androidauto">
         <Preference
@@ -555,6 +645,11 @@
             android:defaultValue="false"
             android:key="androidauto_shuffle_playlists" />
 
+        <SwitchPreference
+            android:title="@string/settings_androidauto_shuffle_downloaded_tracks"
+            android:defaultValue="false"
+            android:key="androidauto_shuffle_downloaded_tracks" />
+
         <ListPreference
             app:defaultValue="0"
             app:dialogTitle="@string/settings_androidauto_starred_for_made_for_you"
@@ -563,9 +658,9 @@
             app:key="androidauto_starred_for_made_for_you"
             app:title="@string/settings_androidauto_starred_for_made_for_you"
             app:useSimpleSummaryProvider="true" />
-	</com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+	</com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory
         android:key="settings_github_update_category_key"
         app:title="@string/settings_github_update">
         <Preference
@@ -575,9 +670,9 @@
             android:title="@string/settings_github_update_title"
             android:defaultValue="true"
             android:key="github_update_check" />
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 
-    <com.cappielloantonio.tempo.util.ClickablePreferenceCategory app:title="@string/settings_about_title">
+    <com.eddyizm.tempus.util.ClickablePreferenceCategory app:title="@string/settings_about_title">
         <Preference
             app:selectable="false"
             app:summary="@string/settings_about_summary" />
@@ -610,5 +705,5 @@
                 android:action="android.intent.action.VIEW"
                 android:data="@string/undraw_url" />
         </Preference>
-    </com.cappielloantonio.tempo.util.ClickablePreferenceCategory>
+    </com.eddyizm.tempus.util.ClickablePreferenceCategory>
 </PreferenceScreen>
