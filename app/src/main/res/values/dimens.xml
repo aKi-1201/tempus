@@ -3,9 +3,14 @@
     <dimen name="activity_margin_content">@dimen/_24sdp</dimen>
     <dimen name="bottom_sheet_behavior_peek_height">@dimen/_136sdp</dimen>
     <dimen name="bottom_sheet_peek_height">@dimen/_56sdp</dimen>
+    <dimen name="bottom_navigation_height">@dimen/_68sdp</dimen>
+    <dimen name="floating_player_peek_height">@dimen/_128sdp</dimen>
     <dimen name="now_playing_bottom_peek_height">@dimen/_64sdp</dimen>
     <dimen name="global_padding_bottom">@dimen/_164sdp</dimen>
     <dimen name="radius">@dimen/_2sdp</dimen>
     <dimen name="dots_height">@dimen/_2sdp</dimen>
     <dimen name="downloaded_item_padding">@dimen/_12sdp</dimen>
+
+    <dimen name="_0sdp">0dp</dimen>
+    <dimen name="_0ssp">0sp</dimen>
 </resources>

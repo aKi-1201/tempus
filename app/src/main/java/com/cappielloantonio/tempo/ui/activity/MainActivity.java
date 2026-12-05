@@ -276,13 +276,9 @@ public class MainActivity extends BaseActivity {
     private void animateBottomNavigation(float slideOffset, int navigationHeight) {
         if (slideOffset < 0) return;
 
-        if (navigationHeight == 0) {
-            navigationHeight = bind.bottomNavigation.getHeight();
-        }
-
-        float slideY = navigationHeight - navigationHeight * (1 - slideOffset);
-
-        bind.bottomNavigation.setTranslationY(slideY);
+        // Fade out bottom navigation as we expand the player
+        bind.bottomNavigation.setAlpha(1 - slideOffset);
+        bind.bottomNavigation.setVisibility(slideOffset > 0.95 ? View.GONE : View.VISIBLE);
     }
 
     public void setBottomNavigationBarVisibility(boolean visibility) {
@@ -301,7 +297,10 @@ public class MainActivity extends BaseActivity {
 
         if (!isLandscape) {
             // Show app navbar + show system bars
-            bottomSheetController.setPeekHeight(136, displayDensity);
+            // In the new linear layout, the player peeks ABOVE the nav bar automatically
+            // Remove the floating margin (8dp) to eliminate the gap
+            int peekHeightPx = getResources().getDimensionPixelSize(R.dimen.bottom_sheet_peek_height);
+            bottomSheetController.setPeekHeightPx(peekHeightPx);
             navigationController.setNavbarVisibility(true);
             navigationController.setSystemBarsVisibility(this, true);
         } else {

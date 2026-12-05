@@ -4,73 +4,65 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorBackground">
+    android:background="?android:attr/colorBackground">
 
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_fragment"
-            android:name="androidx.navigation.fragment.NavHostFragment"
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:defaultNavHost="true"
-            app:navGraph="@navigation/nav_graph" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false">
 
-        <FrameLayout
-            android:id="@+id/player_bottom_sheet"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:behavior_hideable="true"
-            app:behavior_peekHeight="@dimen/bottom_sheet_behavior_peek_height"
-            app:layout_behavior="@string/bottom_sheet_behavior" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/bottom_navigation_card"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_72sdp"
-            android:layout_gravity="bottom"
-            android:layout_marginStart="@dimen/_12sdp"
-            android:layout_marginEnd="@dimen/_12sdp"
-            android:layout_marginBottom="@dimen/_12sdp"
-            app:cardBackgroundColor="?attr/colorSurfaceVariant"
-            app:cardElevation="@dimen/_2sdp"
-            app:shapeAppearance="@style/ShapeAppearance.App.LargeRounded">
-
-            <com.google.android.material.bottomnavigation.BottomNavigationView
-                android:id="@+id/bottom_navigation"
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/nav_host_fragment"
+                android:name="androidx.navigation.fragment.NavHostFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@android:color/transparent"
-                android:paddingStart="@dimen/_12sdp"
-                android:paddingEnd="@dimen/_12sdp"
-                android:paddingTop="@dimen/_4sdp"
-                android:paddingBottom="@dimen/_8sdp"
-                app:itemActiveIndicatorColor="?attr/colorSurface"
-                app:itemHorizontalTranslationEnabled="false"
-                app:itemIconSize="@dimen/_24sdp"
-                app:itemIconTint="@color/bottom_nav_item_color"
-                app:itemRippleColor="?attr/colorSurface"
-                app:itemTextColor="@color/bottom_nav_item_color"
-                app:labelVisibilityMode="labeled"
-                app:menu="@menu/bottom_nav_menu" />
-        </com.google.android.material.card.MaterialCardView>
+                app:defaultNavHost="true"
+                app:navGraph="@navigation/nav_graph" />
 
-        <TextView
-            android:id="@+id/offline_mode_text_view"
-            style="@style/NoConnectionTextView"
+            <FrameLayout
+                android:id="@+id/player_bottom_sheet"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:behavior_hideable="true"
+                app:behavior_peekHeight="@dimen/bottom_sheet_peek_height"
+                app:layout_behavior="@string/bottom_sheet_behavior" />
+
+            <TextView
+                android:id="@+id/offline_mode_text_view"
+                style="@style/NoConnectionTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_gravity="top"
+                android:padding="@dimen/_2sdp"
+                android:text="@string/activity_info_offline_mode"
+                android:textSize="@dimen/_11ssp"
+                android:visibility="gone" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:layout_gravity="top"
-            android:padding="@dimen/_2sdp"
-            android:text="@string/activity_info_offline_mode"
-            android:textSize="@dimen/_11ssp"
-            android:visibility="gone" />
+            android:background="@android:color/black"
+            app:itemActiveIndicatorColor="?attr/colorSurfaceVariant"
+            app:itemHorizontalTranslationEnabled="false"
+            app:itemIconSize="@dimen/_24sdp"
+            app:itemIconTint="@color/bottom_nav_item_color"
+            app:itemRippleColor="?attr/colorSurfaceVariant"
+            app:itemTextColor="@color/bottom_nav_item_color"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
 
     <!--
     This FrameLayout id is always called,

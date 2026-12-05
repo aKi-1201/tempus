@@ -60,4 +60,8 @@ public class BottomSheetController {
     public void setPeekHeight(int peekHeight, float displayDensity) {
         helper.setPeekHeight(peekHeight, displayDensity);
     }
+
+    public void setPeekHeightPx(int peekHeightPx) {
+        helper.setPeekHeightPx(peekHeightPx);
+    }
 }

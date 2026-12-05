@@ -94,4 +94,8 @@ public class BottomSheetHelper {
         int newPeekPx = (int) (peekHeight * displayDensity);
         bottomSheetBehavior.setPeekHeight(newPeekPx);
     }
+
+    public void setPeekHeightPx(int peekHeightPx) {
+        bottomSheetBehavior.setPeekHeight(peekHeightPx);
+    }
 }
